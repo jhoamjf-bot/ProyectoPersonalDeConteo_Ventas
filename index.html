@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>😊 Pastelería - Registro de Ventas</title>
+  <title> 👗 pijamas - Registro de Ventas</title>
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/Style.css">
-   <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI1ZTFrkRpaIq9ZEgrH_BxbRcw6pjyCM8mTQ&s">
 </head>
 <body>
 
@@ -16,7 +15,7 @@
     <div class="header-deco left"></div>
     <div class="header-content">
       <div class="header-icon">❤️</div>
-      <h1 class="header-title">Conteo</h1>
+      <h1 class="header-title">pijamas</h1>
       <p class="header-subtitle">Registro de Ventas</p>
     </div>
     <div class="header-deco right"></div>
@@ -28,7 +27,7 @@
     <!-- PANEL AGREGAR CLIENTE -->
     <section class="card add-section">
       <h2 class="section-title">
-        <span class="icon">🌸</span> Nueva Orden
+        <span class="icon">❤️</span> Nueva Orden
       </h2>
 
       <div class="form-grid">
@@ -38,8 +37,8 @@
         </div>
 
         <div class="form-group">
-          <label for="productName">Tipo de Pastel / Comida</label>
-          <input type="text" id="productName" placeholder="Ej: Pastel de Arroz" />
+          <label for="productName">Tipo de Pijama / Ropa</label>
+          <input type="text" id="productName" placeholder="Ej: pijama de Ositos" />
         </div>
 
         <div class="form-group">
@@ -55,7 +54,7 @@
 
       <div class="form-notes">
         <label for="notes">Notas adicionales (opcional)</label>
-        <input type="text" id="notes" placeholder="Ej: Sin azúcar, decoración especial..." />
+        <input type="text" id="notes" placeholder="" />
       </div>
 
       <button class="btn btn-add" onclick="addOrder()">
@@ -67,7 +66,7 @@
     <section class="card table-section">
       <div class="section-header">
         <h2 class="section-title">
-          <span class="icon">📋</span> Órdenes del Día
+          <span class="icon">📋</span> ventas del Día
         </h2>
         <div class="header-actions">
           <button class="btn btn-save" onclick="saveData()" title="Guardar todo">
@@ -81,7 +80,7 @@
 
       <!-- MENSAJE VACÍO -->
       <div class="empty-state" id="emptyState">
-        <div class="empty-icon"></div>
+        <div class="empty-icon">👗</div>
         <p>No hay órdenes aún.<br>¡Agrega la primera venta!</p>
       </div>
 
@@ -120,6 +119,19 @@
         <div class="total-label">💰 Total General del Día</div>
         <div class="total-amount" id="totalAmount">$0.00</div>
         <div class="total-count" id="totalCount">0 órdenes</div>
+      </div>
+      <div class="total-breakdown">
+        <div class="tb-box tb-paid">
+          <span class="tb-icon">✅</span>
+          <span class="tb-label">Cobrado</span>
+          <span class="tb-val" id="totalPaid">$0.00</span>
+        </div>
+        <div class="tb-divider"></div>
+        <div class="tb-box tb-pending">
+          <span class="tb-icon">⏳</span>
+          <span class="tb-label">Por cobrar</span>
+          <span class="tb-val" id="totalPending">$0.00</span>
+        </div>
       </div>
     </section>
 
