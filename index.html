@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>😊 Pastelería - Registro de Ventas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/Style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-deco left"></div>
+    <div class="header-content">
+      <div class="header-icon">❤️</div>
+      <h1 class="header-title">Conteo</h1>
+      <p class="header-subtitle">Registro de Ventas</p>
+    </div>
+    <div class="header-deco right"></div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main">
+
+    <!-- PANEL AGREGAR CLIENTE -->
+    <section class="card add-section">
+      <h2 class="section-title">
+        <span class="icon">🌸</span> Nueva Orden
+      </h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="clientName">Nombre del Cliente</label>
+          <input type="text" id="clientName" placeholder="Ej: María García" />
+        </div>
+
+        <div class="form-group">
+          <label for="productName">Tipo de Pastel / Comida</label>
+          <input type="text" id="productName" placeholder="Ej: Pastel de Arroz" />
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Cantidad</label>
+          <input type="number" id="quantity" placeholder="1" min="1" value="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="price">Precio por Unidad ($)</label>
+          <input type="number" id="price" placeholder="0.00" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="form-notes">
+        <label for="notes">Notas adicionales (opcional)</label>
+        <input type="text" id="notes" placeholder="Ej: Sin azúcar, decoración especial..." />
+      </div>
+
+      <button class="btn btn-add" onclick="addOrder()">
+        <span>＋</span> Agregar a la Lista
+      </button>
+    </section>
+
+    <!-- TABLA DE ÓRDENES -->
+    <section class="card table-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon">📋</span> Órdenes del Día
+        </h2>
+        <div class="header-actions">
+          <button class="btn btn-save" onclick="saveData()" title="Guardar todo">
+            💾 Guardar
+          </button>
+          <button class="btn btn-clear" onclick="confirmClear()" title="Borrar todo">
+            🗑️ Borrar Todo
+          </button>
+        </div>
+      </div>
+
+      <!-- MENSAJE VACÍO -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon"></div>
+        <p>No hay órdenes aún.<br>¡Agrega la primera venta!</p>
+      </div>
+
+      <!-- TABLA -->
+      <div class="table-wrapper" id="tableWrapper" style="display:none">
+        <table class="orders-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>P/U</th>
+              <th>Subtotal</th>
+              <th>Notas</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RESUMEN POR CLIENTE -->
+    <section class="card summary-section" id="summarySection" style="display:none">
+      <h2 class="section-title">
+        <span class="icon">👤</span> Resumen por Cliente
+      </h2>
+      <div id="clientSummaries" class="client-summaries"></div>
+    </section>
+
+    <!-- TOTAL GENERAL -->
+    <section class="card total-section" id="totalSection" style="display:none">
+      <div class="total-display">
+        <div class="total-label">💰 Total General del Día</div>
+        <div class="total-amount" id="totalAmount">$0.00</div>
+        <div class="total-count" id="totalCount">0 órdenes</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CONFIRMACIÓN BORRAR -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3>¿Borrar todo?</h3>
+      <p>Se eliminarán todas las órdenes guardadas. Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-confirm-delete" onclick="clearAll()">Sí, borrar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
